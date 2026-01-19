@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国家自然科学基金青年科学基金项目</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F8F4EE;
+            --bg-secondary: #E8E0D4;
+            --bg-dark: #1A1A1A;
+            --accent: #C4A35A;
+            --accent-dark: #9A7B3A;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --text-light: #F8F4EE;
+            --border: #D4C9B8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #2A2A2A 100%);
+            padding: 25px 60px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            overflow: hidden;
+            border-bottom: 6px solid var(--accent);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A35A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-logo {
+            flex-shrink: 0;
+        }
+
+        .header-logo img {
+            height: 72px;
+            width: auto;
+            opacity: 0.95;
+            filter: brightness(1.1);
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1.4;
+            max-width: 1200px;
+            margin-bottom: 10;
+        }
+
+        .project-id {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            position: fixed;
+            top: 120px; /* header高度 */
+            bottom: 50px; /* footer高度 */
+            left: 0;
+            right: 0;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-dark);
+            padding: 20px 0;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 24px 30px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(196, 163, 90, 0.1);
+            color: var(--accent);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: rgba(196, 163, 90, 0.2);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 16px;
+            border-radius: 4px;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 50px 70px;
+            background: var(--bg-primary);
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        /* 自定义滚动条样式 */
+        .content-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .content-area::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-dark);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Content Styles */
+        .content-text {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text-secondary);
+            text-align: justify;
+        }
+
+        .content-text p {
+            margin-bottom: 24px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-left: 4px solid var(--accent);
+            padding: 24px 30px;
+            margin: 30px 0;
+            font-style: italic;
+        }
+
+        .english-text {
+            background: var(--bg-secondary);
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--text-secondary);
+        }
+
+        .english-text::before {
+            content: 'English Abstract';
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        /* Profile Section */
+        .profile-container {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .profile-image {
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 20px 20px 0 var(--bg-secondary);
+        }
+
+        .profile-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .profile-title {
+            color: var(--accent);
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .achievement-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .achievement-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .achievement-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 10px;
+        }
+
+        /* Research Content */
+        .research-highlight {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .research-highlight h4 {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .research-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .image-caption {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 16px;
+            font-style: italic;
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 16px;
+            text-align: left;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .data-table tr:hover {
+            background: rgba(196, 163, 90, 0.1);
+        }
+
+        /* Type Cards */
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin: 30px 0;
+        }
+
+        .type-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .type-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+
+        .type-name {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .type-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .type-count {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 12px 60px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(196, 163, 90, 0.3);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-logo img {
+            height: 24px;
+            width: auto;
+            opacity: 0.8;
+        }
+
+        .footer-text {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-text p {
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .footer-divider {
+            width: 1px;
+            height: 14px;
+            background: rgba(196, 163, 90, 0.4);
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header {
+                padding: 16px 24px;
+            }
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .header-logo {
+                order: -1;
+            }
+            .header-logo img {
+                height: 48px;
+            }
+            .header h1 {
+                font-size: 20px;
+            }
+            .main-container {
+                flex-direction: column;
+                top: 140px;
+                bottom: 44px;
+            }
+            .sidebar {
+                width: 100%;
+                flex-shrink: 0;
+                overflow-y: visible;
+                max-height: none;
+            }
+            .nav-list {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            .nav-item {
+                flex: 1;
+                min-width: 150px;
+            }
+            .nav-link {
+                padding: 14px 16px;
+                font-size: 12px;
+            }
+            .content-area {
+                padding: 30px;
+                flex: 1;
+                overflow-y: auto;
+            }
+            .profile-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer {
+                padding: 10px 20px;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .footer-text {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .footer-divider {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-text">
+                <div class="project-badge">国家自然科学基金 · 青年科学基金项目（C类） · 52208009</div>
+                <h1>基于“元建模”的高密度城市形态场所单元肌理识别与交互优化研究</h1>
+            </div>
+            <div class="header-logo">
+                <img src="footlogo.png" alt="东南大学建筑学院">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a class="nav-link active" data-section="intro">
+                        <span class="nav-number">01</span>
+                        项目简介
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="author">
+                        <span class="nav-number">02</span>
+                        完成人介绍
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="progress1">
+                        <span class="nav-number">03</span>
+                        主要研究进展一
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="progress2">
+                        <span class="nav-number">04</span>
+                        主要研究进展二
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="progress3">
+                        <span class="nav-number">05</span>
+                        主要研究进展三
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-section="progress4">
+                        <span class="nav-number">06</span>
+                        主要研究进展四
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Section 1: 项目简介 -->
+            <section id="intro" class="section active">
+                <div class="section-header">
+                    <h2 class="section-title">项目简介</h2>
+                    <div class="section-subtitle">Project Introduction</div>
+                </div>
+                <div class="content-text">
+                    <p>在我国当前全面开展的城市更新实践工作中，对街道、街口等场所单元的关注日益提升。然而，由于场所单元"不定形"的要素特征，使得对其进行肌理分析在精细化程度及效率方面存在不足。</p>
+                    
+                    <div class="highlight-box">
+                        本项目立足于跨学科的视角，集成转化针对场所单元的系列定制化城市建模技术手段，构建了基于"元建模"关键技术的高密度城市形态场所单元肌理识别数字化技术流程。
+                    </div>
+
+                    <p>该流程包含<strong>对象界定、特征提取、模式划分、类型解释</strong>四个主要模块，破解了解决异质性建成环境中对场所单元三维形态的模糊界定问题。</p>
+
+                    <p>形态对象上，分别针对街道、街口场所单元研发了基于“箱体模型”的肌理识别数字化方法和基于“同心圆模型”的肌理识别数字化方法，并以南京老城为典型高密度城市形态数据样本进行实证研究。</p>
+
+                    <p>针对实证研究中<strong>2152个街道样本</strong>，提取了26个形态指标描述街道形态特征，并识别出都市峡谷型、垂行列型、密实型、东南型、曲径型等12类典型街道形态类型。针对实证研究中<strong>1293个街口样本</strong>，提取了16个形态指标描述街口形态特征，并识别出小稀型、微隙型、地标性、都市型、紧凑型、多簇型等8类典型街口形态类型。</p>
+
+                    <div class="research-highlight">
+                        <h4>研究价值</h4>
+                        <p>本项目研发的基于"元建模"的高密度城市形态场所单元肌理识别方法，可直接应用于街道、街口层面的城市微更新应用场景中，有助于建构整体认识，明确形态肌理的特色及普遍性，在交互优化中赋能场所营造。</p>
+                    </div>
+
+                    <div class="english-text">
+                        In urban renewal practice which widely happened in China, the attention to streets, intersections and other place units is daily increasing. Based on the interdisciplinary perspective, this project integrates and transforms a series of customized urban modeling technical means for place units to form the key technology of "meta modeling", conducting a digital technical process for identifying the texture of high-density urban form place units. For the 2,152 street samples in the empirical study, 26 morphological indicators were extracted and 12 typical street form types were identified. For the 1,293 intersection samples, 16 morphological indicators were extracted and 8 typical street corner form types were identified.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: 完成人介绍 -->
+            <section id="author" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">完成人介绍</h2>
+                    <div class="section-subtitle">Principal Investigator</div>
+                </div>
+                <div class="profile-container">
+                    <img src="images/image1.jpg" alt="曹俊" class="profile-image">
+                    <div class="profile-info">
+                        <h3>曹俊</h3>
+                        <div class="profile-title">东南大学建筑学院建筑系讲师 · 硕士生导师</div>
+                        <div class="content-text">
+                            <p>中国建筑学会学生分会副秘书长，宾夕法尼亚大学城市研究所（Penn IUR）访问学者，教育部借调干部，江苏省双创博士。聚焦形态量化研究及其在城市设计与建筑设计实践中的应用。</p>
+                        </div>
+                        <ul class="achievement-list">
+                            <li>主持国家自然科学基金青年科学基金项目（C类）</li>
+                            <li>出版专著《形构：城市形态类型的大尺度建模解析》</li>
+                            <li>译著《面向实施的城市设计：绿色·公众·社区策略》</li>
+                            <li>在建筑学报、Frontiers of Architectural Research等期刊发表中英文论文十余篇</li>
+                            <li>获得六项国际及中国发明专利</li>
+                            <li>获全国优秀城乡规划设计奖二等奖、江苏省优秀国土空间规划一等奖</li>
+                            <li>指导学生获中国国际大学生创新创业大赛、"挑战杯"全国银奖</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: 主要研究进展一 -->
+            <section id="progress1" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">主要研究进展一</h2>
+                    <div class="section-subtitle">Research Progress I</div>
+                </div>
+                <div class="content-text">
+                    <div class="research-highlight">
+                        <h4>核心成果</h4>
+                        <p>构建了以"对象界定-特征提取-模式划分-类型解释"为主要模块的高密度城市形态场所单元肌理识别数字化技术流程</p>
+                    </div>
+
+                    <p>明晰了高密度城市形态场所单元肌理识别的数字化技术流程主要包含四个核心模块：</p>
+
+                    <p><strong>一、对象界定模块</strong>：通过数字化手段界定研究对象，在确定研究范围的基础上确定研究对象为哪种城市形态要素。</p>
+
+                    <p><strong>二、特征提取模块</strong>：通过数字化手段提取研究对象的形态特征，结合研究目的建立研究对象的关键形态指标体系，并在此基础之上运用数字特征矩阵对各个形态指标进行编程计算。</p>
+
+                    <p><strong>三、模式划分模块</strong>：通过数字化手段对研究对象进行数字模式划分，结合研究目的及数据特征选择适当的算法，并对于计算得到的结果需要对其进行性能检验，以确定最佳类别数。</p>
+
+                    <p><strong>四、类型解释模块</strong>：通过数字化手段对每个类型的对象群体进行形态解释，包括对每个类型对象群体的形态指标进行统计分析，及选择每个类型中具有代表性的个体进行形态可视化分析。</p>
+
+                    <div class="image-container">
+                        <img src="images/image2.jpg" alt="技术流程图" class="research-image">
+                        <div class="image-caption">图：“面-线-点”要素生成转换关系图</div>
+                    </div>
+
+                    <div class="highlight-box">
+                        以街区、街道、街口为例，重点突破以"面-线-点"为表征的多源形态要素对象之间的形式生成问题。已知街区的"面"，能够近似生成街道的"线"；已知街道的"线"，在特定条件下也能够近似生成街区的"面"。街口的"点"是可以通过街道的"线"生成的。
+                    </div>
+
+                    <p>各个模块中均包含多个数字化技术及算法群，例如沃罗诺伊分割技术、空间拓扑技术、空间融合技术、双边缓冲区技术、等距点采样技术、遮罩分析技术、第一触碰点算法、膨胀系数算法、自编码器算法、损失量函数算法、半监督学习算法、矩阵变换算法等。</p>
+                </div>
+            </section>
+
+            <!-- Section 4: 主要研究进展二 -->
+            <section id="progress2" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">主要研究进展二</h2>
+                    <div class="section-subtitle">Research Progress II</div>
+                </div>
+                <div class="content-text">
+                    <div class="research-highlight">
+                        <h4>核心成果</h4>
+                        <p>针对街道场所单元形态对象，研发了基于"箱体模型"的肌理识别数字化方法</p>
+                    </div>
+
+                    <p>以"箱体模型"为例，其目的是针对复杂的街道三维形态进行对象界定及后续肌理识别。基本原理是通过生成一个如"箱体"一样沿着街道线性延展的空间切割街道三维形态，来界定由街道中间开敞空间与两侧相关联建筑建成环境所构成的整体对象。</p>
+
+                    <div class="image-container">
+                        <img src="images/image3.jpg" alt="箱体模型示意图" class="research-image">
+                        <div class="image-caption">图：箱体模型的基本原理示意</div>
+                    </div>
+
+                    <p>箱体空间的长（L）与其对应街道中心线的长一致，箱体空间的高（H）对应于该街道临街建筑中最高建筑的高度，以保证所有建筑体量均被纳入。</p>
+
+                    <div class="image-container">
+                        <img src="images/image4.jpg" alt="宽度确定方法" class="research-image">
+                        <div class="image-caption">图：街道箱体空间宽度的确定方法</div>
+                    </div>
+
+                    <p>对于箱体空间宽度的确定，通过两个步骤实现：首先测量街道中间开敞空间的宽度；其次，确定街道两侧建成环境空间的宽度。</p>
+
+                    <h3 style="margin: 40px 0 20px; font-size: 20px; color: var(--text-primary);">街道三维形态指标体系</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>类别</th>
+                                <th>指标名称</th>
+                                <th>代码</th>
+                                <th>计算方式</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2">尺寸</td>
+                                <td>长度</td>
+                                <td>LE</td>
+                                <td>街道对应中心线的长度</td>
+                            </tr>
+                            <tr>
+                                <td>平均开敞空间宽度</td>
+                                <td>AW</td>
+                                <td>街道两侧建筑界面之间的平均开敞空间宽度</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">形状</td>
+                                <td>街道朝向</td>
+                                <td>OR</td>
+                                <td>街道对应中心线最主要的空间朝向</td>
+                            </tr>
+                            <tr>
+                                <td>街道曲折度</td>
+                                <td>WI</td>
+                                <td>描述街道对应中心线的曲折程度</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="6">数量</td>
+                                <td>建筑个数</td>
+                                <td>NB</td>
+                                <td>街道箱体内建筑体块的数量</td>
+                            </tr>
+                            <tr>
+                                <td>建筑组数</td>
+                                <td>NG</td>
+                                <td>街道箱体内建筑组合的数量（在空间上连接在一起的建筑算作一组建筑）</td>
+                            </tr>
+                            <tr>
+                                <td>最大建筑(组)底面积</td>
+                                <td>MGA</td>
+                                <td>街道箱体内所有建筑组合中底面积最大的所对应的底面积数值</td>
+                            </tr>
+                            <tr>
+                                <td>最大建筑高度</td>
+                                <td>MBH</td>
+                                <td>街道箱体内所有建筑中高度最大的所对应的高度数值</td>
+                            </tr>
+                            <tr>
+                                <td>平均建筑高度</td>
+                                <td>ABH</td>
+                                <td>街道箱体内所有建筑对应高度数值的算数平均数</td>
+                            </tr>
+                            <tr>
+                                <td>总建筑底面积</td>
+                                <td>BC</td>
+                                <td>街道箱体内建筑底面积之和</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="4">占有率</td>
+                                <td>建筑密度</td>
+                                <td>BD</td>
+                                <td>街道箱体内总建筑底面积/街道箱体底面积</td>
+                            </tr>
+                            <tr>
+                                <td>建筑强度</td>
+                                <td>BI</td>
+                                <td>街道箱体内总建筑面积/街道箱体底面积</td>
+                            </tr>
+                                                        <tr>
+                                <td>平均整体高宽比</td>
+                                <td>HWR</td>
+                                <td>取样截面序列中街道界面高宽比的算数平均数</td>
+                            </tr>
+                                                        <tr>
+                                <td>平均界面高宽比</td>
+                                <td>SHWR</td>
+                                <td>街道箱体内总建筑面积/街道箱体底面积</td>
+                            </tr>
+                              <td rowspan="3">多样性</td>
+                                <td>建筑(组)底面积标准差</td>
+                                <td>SDGF</td>
+                                <td>街道箱体内所有建筑组合的底面积数值的标准差</td>
+                            </tr>
+                            <tr>
+                                <td>建筑高度标准差</td>
+                                <td>SDBH</td>
+                                <td>街道箱体内所有建筑的高度数值的标准差</td>
+                            </tr>
+                             <tr>
+                                <td>开敞空间宽度标准差</td>
+                                <td>SDW</td>
+                                <td>取样截面序列中街道开敞空间宽度数值的标准差</td>
+                            </tr>
+                            <tr>
+                            <td rowspan="9">布局</td>
+                                <td>建筑连续性</td>
+                                <td>CY</td>
+                                <td>描述街道两侧建筑布局的连续性，以取样截面序列中是否包含建筑计算</td>
+                            </tr>
+                            <tr>
+                                <td>建筑高度变化频率</td>
+                                <td>FMH</td>
+                                <td>取样截面序列中最大建筑高度的变化频率</td>
+                            </tr>
+                            <tr>
+                                <td>建筑高度变化幅度</td>
+                                <td>LMH</td>
+                                <td>取样截面序列中最大建筑高度的变化幅度</td>
+                            </tr>
+                            <tr>
+                                <td>最大建筑高度</td>
+                                <td>MBH</td>
+                                <td>街道箱体内所有建筑中高度最大的所对应的高度数值</td>
+                            </tr>
+                            <tr>
+                                <td>整体高宽比变化频率</td>
+                                <td>FHWR</td>
+                                <td>取样截面序列中街道整体高宽比的变化频率</td>
+                            </tr>
+                            <tr>
+                                <td>整体高宽比变化幅度</td>
+                                <td>LHWR</td>
+                                <td>取样截面序列中街道整体高宽比的变化幅度</td>
+                            </tr>
+                            <tr>
+                                <td>界面高宽比变化频率</td>
+                                <td>FSHW</td>
+                                <td>取样截面序列中街道界面高宽比的变化频率</td>
+                            </tr>
+                            <tr>
+                                <td>进深方向密度均质化程度</td>
+                                <td>DHDD</td>
+                                <td>街道箱体在进深方向上建筑密度的均质化程度，用取样数值的标准差表示</td>
+                            </tr>
+                            <tr>
+                                <td>进深方向强度均质化程度</td>
+                                <td>IHDD</td>
+                                <td>街道箱体在进深方向上建筑强度的均质化程度，用取样数值的标准差表示</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="highlight-box">
+                        这意味着，对任一城市形态数据库，通过以上方法均可以智能地完成街道场所单元三维形态的对象界定、特征提取及肌理识别。在街道层面的城市微更新应用场景中，将有助于建构整体认识，明确形态肌理的特色及普遍性，进而赋能场所营造。
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: 主要研究进展三 -->
+            <section id="progress3" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">主要研究进展三</h2>
+                    <div class="section-subtitle">Research Progress III</div>
+                </div>
+                <div class="content-text">
+                    <div class="research-highlight">
+                        <h4>核心成果</h4>
+                        <p>针对街口场所单元形态对象，研发了基于"同心圆模型"的肌理识别数字化方法</p>
+                    </div>
+
+                    <p>将街口三维形态视为由位于中间的开敞空间和周围建筑建成环境所共同构成的整体。</p>
+
+                    <p><strong>第一步</strong>是计算街口最小开敞空间半径。街口最小开敞空间半径是用来表征街口开敞空间大小的一个参数，其数字化实现路径是：由街口对应的"点"为圆心，生成半径逐渐增大的同心圆，直至生成的同心圆第一次触碰到街口周围建成环境中的建筑为止。</p>
+
+                    <p><strong>第二步</strong>是基于已经得到的街口最小开敞空间半径r进一步确定街口的整体空间范围R。R既可以设为定值，表征着关注街口开敞空间尺度之外特定距离内的建成环境；也可以构建与街口开敞空间尺度之间的比例关系。</p>
+
+                    <div class="image-container">
+                        <img src="images/image5.jpg" alt="同心圆模型" class="research-image" style="width: 75%;">
+                        <div class="image-caption">图：基于"同心圆模型"的街口形态指标提取方法</div>
+                    </div>
+
+                    <h3 style="margin: 40px 0 20px; font-size: 20px; color: var(--text-primary);">街口形态指标体系</h3>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>类别</th>
+                                <th>指标名称</th>
+                                <th>代码</th>
+                                <th>解释</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="2">尺寸</td>
+                                <td>开敞空间半径</td>
+                                <td>MR</td>
+                                <td>界定街口时的最小开敞空间半径</td>
+                            </tr>
+                            <tr>
+                                <td>覆盖面积</td>
+                                <td>AR</td>
+                                <td>街口对象对应的同心圆底面积</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="6">数量</td>
+                                <td>建筑个数</td>
+                                <td>NB</td>
+                                <td>街口内建筑体块的数量</td>
+                            </tr>
+                            <tr>
+                                <td>建筑组数</td>
+                                <td>NG</td>
+                                <td>街口内建筑组合的数量</td>
+                            </tr>
+                            <tr>
+                                <td>最大建筑（组）底面积</td>
+                                <td>MGA</td>
+                                <td>街口内所有建筑组合中底面积最大的所对应的底面积数值</td>
+                            </tr>
+                            <tr>
+                                <td>总建筑底面积</td>
+                                <td>BC</td>
+                                <td>街口内建筑底面积之和</td>
+                            </tr>
+                            <tr>
+                                <td>最大建筑高度</td>
+                                <td>MBH</td>
+                                <td>街口内所有建筑中高度最大的所对应的高度数值</td>
+                            </tr>
+                            <tr>
+                                <td>平均建筑高度</td>
+                                <td>ABH</td>
+                                <td>街口内所有建筑对应高度数值的算数平均数</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="2">占有率</td>
+                                <td>建筑密度</td>
+                                <td>BD</td>
+                                <td>街口内总建筑底面积/街口面积</td>
+                            </tr>
+                            <tr>
+                                <td>建筑强度</td>
+                                <td>BI</td>
+                                <td>街口内总建筑面积/街口面积</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="4">布局</td>
+                                <td>围合度</td>
+                                <td>CL</td>
+                                <td>街口空间在一周360度空间中的建筑占比程度</td>
+                            </tr>
+                            <tr>
+                                <td>垂向密度变化率</td>
+                                <td>VDCR</td>
+                                <td>不同标高街口横截面对应的建筑密度的变化程度</td>
+                            </tr>
+                            <tr>
+                                <td>径向密度均质化程度</td>
+                                <td>DHDR</td>
+                                <td>街口在径向方向上建筑密度的均质化程度</td>
+                            </tr>
+
+                            <tr>
+                                <td>径向强度均质化程度</td>
+                                <td>IHDR</td>
+                                <td>街口在径向方向上建筑强度的均质化程度，用取样数值的标准差表示</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>对提取出的街口指标进行数据归一化（Data Normalization）处理，目的是统一量纲。其次，针对由指标之间潜在相关性，进行冗余信息剔除。常用的算法为自编码器（Autoencoder），引入放射传播聚类算法（Affinity Propagation）作为聚类算法。</p>
+
+                    <div class="highlight-box">
+                        这意味着，对任一城市形态数据库，通过以上方法均可以智能地完成街口场所单元三维形态的对象界定、特征提取及肌理识别。在街口层面的城市微更新应用场景中，将有助于建构整体认识，明确形态肌理的特色及普遍性，进而赋能场所营造。
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: 主要研究进展四 -->
+            <section id="progress4" class="section">
+                <div class="section-header">
+                    <h2 class="section-title">主要研究进展四</h2>
+                    <div class="section-subtitle">Research Progress IV</div>
+                </div>
+                <div class="content-text">
+                    <div class="research-highlight">
+                        <h4>核心成果</h4>
+                        <p>以典型的高密度城市形态数据样本为例，初步建立高密度城市形态场所单元肌理形态的数字谱系</p>
+                    </div>
+
+                    <p>以南京老城为典型高密度城市形态数据样本进行实证研究，分别对街道、街口形态进行肌理识别，进而初步建立高密度城市形态场所单元肌理形态的数字图谱。</p>
+
+                    <div class="image-container">
+                        <img src="images/image11.jpg" alt="南京老城街口对象" class="research-image" style="max-width: 38%">
+                        <div class="image-caption">图：南京老城街口对象提取及编号</div>
+                    </div>
+
+                    <h3 style="margin: 40px 0 20px; font-size: 20px; color: var(--text-primary);">12类街道形态类型</h3>
+                    <p>2152个街道对象在类别数为12时聚类性能最优。</p>
+
+                    <div class="type-grid">
+                        <div class="type-card">
+                            <div class="type-name">"瘦长型"街道</div>
+                            <div class="type-desc">长且窄</div>
+                            <span class="type-count">144个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"东南型"街道</div>
+                            <div class="type-desc">基本呈现东南-西北走向</div>
+                            <span class="type-count">191个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"垂行列型"街道</div>
+                            <div class="type-desc">以南北朝向为主，呈现出垂直于行列式的肌理</div>
+                            <span class="type-count">291个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"都市峡谷型"街道</div>
+                            <div class="type-desc">建筑强度、建筑高度极大，界面高宽比明显小于整体高宽比</div>
+                            <span class="type-count">189个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"横干型"街道</div>
+                            <div class="type-desc">以东西朝向为主，宽窄不一，高度中等</div>
+                            <span class="type-count">123个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"矮巷型"街道</div>
+                            <div class="type-desc">尺寸通常较小，建筑不多且较矮</div>
+                            <span class="type-count">6个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"匀短型"街道</div>
+                            <div class="type-desc">长度较小，在空间序列上建筑连续且形态变化平稳</div>
+                            <span class="type-count">307个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"阔长型"街道</div>
+                            <div class="type-desc">尺寸极大，既长又宽</div>
+                            <span class="type-count">163个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"纵干型"街道</div>
+                            <div class="type-desc">以南北朝向为主，宽窄不一，高度较大</div>
+                            <span class="type-count">174个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"顺行列型"街道</div>
+                            <div class="type-desc">以东西朝向为主，呈现出平行于行列式的肌理</div>
+                            <span class="type-count">258个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"密实型"街道</div>
+                            <div class="type-desc">建筑密度、建筑强度及建筑连续性均较大，建筑相对较矮</div>
+                            <span class="type-count">150个样本</span>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"曲径型"街道</div>
+                            <div class="type-desc">宽度较小且通常伴随明显的曲折</div>
+                            <span class="type-count">156个样本</span>
+                        </div>
+                    </div>
+
+                    <div class="image-container">
+                        <img src="images/image8.jpg" alt="街道类型切片图" class="research-image" style="max-width: 48%; display: inline-block;">
+                        <img src="images/image9.jpg" alt="街道类型切片图2" class="research-image" style="max-width: 48%; display: inline-block;">
+                        <div class="image-caption">图：南京老城12类街道三维形态的典型二维切片图（绿色部分代表箱体模型的二维平面投影，黑色部分代表建筑的二维平面投影）</div>
+                    </div>
+
+                    <div class="image-container">
+                        <img src="images/image10.jpg" alt="街道类型分布图" class="research-image" style="max-width: 48%">
+                        <div class="image-caption">图：南京老城街道三维形态类型构成分布图</div>
+                    </div>
+
+                    <h3 style="margin: 40px 0 20px; font-size: 20px; color: var(--text-primary);">8类街口形态类型</h3>
+                    <p>1293个街口对象在类别数为8时聚类性能最优。</p>
+
+
+
+                    <div class="type-grid">
+                        <div class="type-card">
+                            <div class="type-name">"小稀型"街口</div>
+                            <div class="type-desc">尺寸小、街口周边建筑分布零散而稀疏</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"微隙型"街口</div>
+                            <div class="type-desc">较小稀型更小，平均最小开敞空间宽度仅为12.1m</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"地标型"街口</div>
+                            <div class="type-desc">尺寸最大，平均最小开敞空间宽度高达59.5m</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"空旷型"街口</div>
+                            <div class="type-desc">大而空，各项形态指标均处于较低水平</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"都市型"街口</div>
+                            <div class="type-desc">最大建筑高度极大，平均达到84.7m</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"传统型"街口</div>
+                            <div class="type-desc">周边建筑普遍低矮，但建筑密度较高</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"紧凑型"街口</div>
+                            <div class="type-desc">高密度、高强度、高围合度且建筑高度一般</div>
+                        </div>
+                        <div class="type-card">
+                            <div class="type-name">"多簇型"街口</div>
+                            <div class="type-desc">呈现出"挺拔且错落"的街口形态特征</div>
+                        </div>
+                    </div>
+
+                    <div class="image-container">
+                        <img src="images/image12.jpg" alt="街口类型特征" class="research-image" style="max-width: 60%;">
+                        <div class="image-caption">图：8类街口形态类型的特征比较</div>
+                    </div>
+
+                    <div class="image-container">
+                        <img src="images/image13.jpg" alt="街口类型分布图" class="research-image">
+                        <div class="image-caption">图：南京老城街口三维形态类型构成分布图</div>
+                    </div>
+
+                    <div class="highlight-box">
+                        <strong>应用价值：</strong>随着形态样本数据库的不断扩大，可以对比不同片区甚至不同城市之间的场所单元肌理，有助于更加全面地认知场所单元肌理形态之间的共性及差异性特征，进而在实践场景中快速匹配跨区域相似场所单元形态对象作为借鉴。
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="footlogo.png" alt="东南大学建筑学院">
+            </div>
+            <div class="footer-text">
+                <p>© 2024 国家自然科学基金青年科学基金项目 · 52208009</p>
+                <span class="footer-divider"></span>
+                <p>东南大学建筑学院 · 曹俊</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            const contentArea = document.querySelector('.content-area');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                    
+                    // Scroll content area to top
+                    contentArea.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
